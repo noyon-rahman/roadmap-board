@@ -1,0 +1,37 @@
+{% extends "ideas/base.html" %}
+
+{% block title %}Roadmap Board · Learn with Sumit{% endblock %}
+
+{% block content %}
+<h1 class="rb-h1">Shape what we build next</h1>
+<p class="rb-lead">Vote on ideas, add your own, and help decide the direction of upcoming courses and tools.</p>
+
+<nav class="rb-filters" aria-label="Filter ideas">
+  <a class="rb-chip{% if not current_status %} is-active{% endif %}" data-filter="" href="{% url 'idea_list' %}"{% if not current_status %} aria-current="true"{% endif %}>All</a>
+  <a class="rb-chip{% if current_status == 'open' %} is-active{% endif %}" data-filter="open" href="?status=open"{% if current_status == 'open' %} aria-current="true"{% endif %}>Open</a>
+  <a class="rb-chip{% if current_status == 'planned' %} is-active{% endif %}" data-filter="planned" href="?status=planned"{% if current_status == 'planned' %} aria-current="true"{% endif %}>Planned</a>
+  <a class="rb-chip{% if current_status == 'in_progress' %} is-active{% endif %}" data-filter="in_progress" href="?status=in_progress"{% if current_status == 'in_progress' %} aria-current="true"{% endif %}>In progress</a>
+  <a class="rb-chip{% if current_status == 'done' %} is-active{% endif %}" data-filter="done" href="?status=done"{% if current_status == 'done' %} aria-current="true"{% endif %}>Done</a>
+</nav>
+
+<div class="rb-list">
+  {% for idea in ideas %}
+  <div class="rb-row">
+    <form class="rb-vote-form" method="post" action="#">
+      <button class="rb-vote" type="submit" aria-pressed="false" aria-label="Vote for {{ idea.title }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+        <span class="rb-count">{{ forloop.counter }}</span>
+      </button>
+    </form>
+    <div>
+      <a class="rb-row-title" href="{% url 'idea_detail' idea.pk %}">{{ idea.title }}</a>
+      <p class="rb-row-desc">{{ idea.description }}</p>
+      <p class="rb-meta">Submitted {{ idea.created_at|date:"M j, Y" }}</p>
+    </div>
+    <span class="rb-status rb-status--{{ idea.status }}">{{ idea.get_status_display }}</span>
+  </div>
+  {% empty %}
+  <p class="rb-empty">No ideas yet. Be the first to submit one.</p>
+  {% endfor %}
+</div>
+{% endblock %}

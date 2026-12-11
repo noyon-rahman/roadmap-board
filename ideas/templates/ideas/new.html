@@ -1,0 +1,56 @@
+{% extends "ideas/base.html" %}
+
+{% block title %}Submit an idea · Roadmap Board{% endblock %}
+
+{% block content %}
+<a class="rb-back" href="{% url 'idea_list' %}">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+  All ideas
+</a>
+
+<h1 class="rb-h1">Submit an idea</h1>
+<p class="rb-lead">Describe what you would like to see next. Keep it short and specific so others can vote on it.</p>
+
+<form class="rb-card rb-stack" method="post" action="{% url 'idea_new' %}" novalidate>
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <p class="rb-error">{{ form.non_field_errors|join:" " }}</p>
+  {% endif %}
+
+  <div class="rb-field">
+    <div class="rb-label-row">
+      <label class="rb-label" for="{{ form.title.id_for_label }}">Title</label>
+      <output class="rb-hint" data-counter="id_title"></output>
+    </div>
+    <input class="rb-input{% if form.title.errors %} has-error{% endif %}"
+           type="text"
+           name="{{ form.title.html_name }}"
+           id="{{ form.title.id_for_label }}"
+           value="{{ form.title.value|default:'' }}"
+           maxlength="{{ form.title.field.max_length }}"
+           required>
+    <p class="rb-hint">A clear one-line summary.</p>
+    {% if form.title.errors %}
+      <p class="rb-error">{{ form.title.errors|join:" " }}</p>
+    {% endif %}
+  </div>
+
+  <div class="rb-field">
+    <label class="rb-label" for="{{ form.description.id_for_label }}">Description</label>
+    <textarea class="rb-input{% if form.description.errors %} has-error{% endif %}"
+              name="{{ form.description.html_name }}"
+              id="{{ form.description.id_for_label }}"
+              rows="6"
+              placeholder="What problem does it solve? Who is it for?">{{ form.description.value|default:'' }}</textarea>
+    {% if form.description.errors %}
+      <p class="rb-error">{{ form.description.errors|join:" " }}</p>
+    {% endif %}
+  </div>
+
+  <div class="rb-actions">
+    <button class="rb-btn rb-btn--primary rb-btn--lg" type="submit">Submit idea</button>
+    <a class="rb-btn rb-btn--lg" href="{% url 'idea_list' %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

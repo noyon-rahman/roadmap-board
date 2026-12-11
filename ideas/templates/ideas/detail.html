@@ -1,0 +1,40 @@
+{% extends "ideas/base.html" %}
+
+{% block title %}{{ idea.title }} · Roadmap Board{% endblock %}
+
+{% block description %}{{ idea.description|default:idea.title }}{% endblock %}
+
+{% block content %}
+<a class="rb-back" href="{% url 'idea_list' %}">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+  All ideas
+</a>
+
+<h1 class="rb-h1">{{ idea.title }}</h1>
+
+<div class="rb-detail">
+  <div class="rb-detail-main">
+    <p class="rb-prose">{{ idea.description|default:"No description yet." }}</p>
+
+    <div class="rb-steps">
+      {% for step in steps %}
+        <div class="rb-step{% if step.reached %} is-reached{% endif %}{% if step.current %} is-current{% endif %}">
+          <span class="rb-step-label">{{ step.label }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <aside class="rb-detail-side">
+    <div class="rb-votebox">
+      <span class="rb-status rb-status--{{ idea.status }}">{{ idea.get_status_display }}</span>
+      <p class="rb-meta">Submitted {{ idea.created_at|date:"M j, Y" }}</p>
+      <form class="rb-vote-form" method="post" action="#">
+        <button class="rb-btn rb-btn--block" type="submit" aria-pressed="false" data-voted-label="Voted">
+          Vote for this idea
+        </button>
+      </form>
+    </div>
+  </aside>
+</div>
+{% endblock %}
